@@ -47,8 +47,6 @@ $skillCategories = [
         ['name' => 'PHP (MVC)', 'slug' => 'php', 'level' => 75],
         ['name' => 'Node.js / Express', 'slug' => 'nodejs', 'level' => 65],
         ['name' => 'Python', 'slug' => 'python', 'level' => 55],
-        ['name' => 'Flask', 'slug' => 'flask', 'level' => 40],
-        ['name' => 'Java', 'slug' => 'java', 'level' => 40],
         ['name' => 'API REST', 'slug' => 'rest', 'level' => 40],
         ['name' => 'JSON', 'slug' => 'json', 'level' => 40],
         ['name' => 'pygame-ce', 'slug' => 'pygame', 'level' => 40],
@@ -56,8 +54,6 @@ $skillCategories = [
     'Bases de données et stockage' => [
         ['name' => 'SQL', 'slug' => 'sql', 'level' => 40],
         ['name' => 'MySQL / MariaDB', 'slug' => 'mysql', 'level' => 70],
-        ['name' => 'PostgreSQL', 'slug' => 'postgresql', 'level' => 40],
-        ['name' => 'Redis', 'slug' => 'redis', 'level' => 40],
         ['name' => 'Prisma', 'slug' => 'prisma', 'level' => 40],
         ['name' => 'phpMyAdmin', 'slug' => 'phpmyadmin', 'level' => 40],
         ['name' => 'MinIO', 'slug' => 'minio', 'level' => 40],
@@ -86,7 +82,6 @@ $skillCategories = [
         ['name' => 'Trello / Gantt', 'slug' => 'trello', 'level' => 70],
         ['name' => 'Visual Studio Code', 'slug' => 'vscode', 'level' => 40],
         ['name' => 'XAMPP', 'slug' => 'xampp', 'level' => 40],
-        ['name' => 'Vim', 'slug' => 'vim', 'level' => 40],
     ],
 ];
 
@@ -137,13 +132,68 @@ unset($skills, $skill);
 // -----------------------------------------------------------------------
 $projects = [
     [
+        'slug' => 'todo-manager',
+        'category' => 'dev',
+        'title' => 'To-Do Manager',
+        'meta' => 'Novembre 2026',
+        'description' => "Application de gestion de tâches qui vérifie les informations saisies avant de sauvegarder chaque tâche. L’utilisateur peut ensuite suivre son avancement.",
+        'tags' => ['Vue.js 3', 'TypeScript'],
+    ],
+    [
+        'slug' => 'contact-crm',
+        'category' => 'dev',
+        'title' => 'Contact CRM',
+        'meta' => 'Novembre 2026',
+        'description' => "Gestionnaire de contacts avec recherche, filtres et favoris. Les formulaires réactifs d’Angular valident les saisies et le navigateur conserve les contacts entre les visites.",
+        'tags' => ['Angular', 'TypeScript', 'localStorage'],
+    ],
+    [
+        'slug' => 'blog-manager',
+        'category' => 'dev',
+        'title' => 'Blog Manager',
+        'meta' => 'Novembre 2026',
+        'description' => "Interface de gestion d’articles avec création, modification, filtres et confirmation avant suppression. Les pages partagent des composants React réutilisables et les articles sont enregistrés dans le navigateur.",
+        'tags' => ['React', 'TypeScript', 'localStorage'],
+    ],
+    [
+        'slug' => 'quiz-python',
+        'category' => 'dev',
+        'title' => 'Quiz interactif en Python',
+        'meta' => 'Octobre 2026',
+        'description' => "Quiz en ligne de commande avec menu interactif et gestion des erreurs. Le programme charge les questions depuis des fichiers JSON pour permettre de les modifier sans toucher au code.",
+        'tags' => ['Python', 'Programmation orientée objet', 'JSON'],
+    ],
+    [
+        'slug' => 'pong',
+        'category' => 'dev',
+        'title' => 'Pong',
+        'meta' => 'Projet individuel · Octobre 2026',
+        'description' => "Jeu de tennis de table avec un écran d’accueil, une boucle de jeu et trois niveaux de difficulté. Le niveau choisi détermine la vitesse de la balle et le score à atteindre.",
+        'tags' => ['Python', 'pygame-ce'],
+    ],
+    [
+        'slug' => 'vote-docker',
+        'category' => 'sys',
+        'title' => 'Application de vote conteneurisée',
+        'meta' => 'Novembre 2026',
+        'description' => "Création de trois Dockerfiles et orchestration de cinq services avec Docker Compose. Trois réseaux isolent les échanges entre les services et un volume conserve les données.",
+        'tags' => ['Docker', 'Docker Compose', 'Réseaux', 'Volumes'],
+    ],
+    [
+        'slug' => 'fdi-unix',
+        'category' => 'sys',
+        'title' => 'FDI-UNIX — Automatisation sous Debian',
+        'meta' => 'Octobre 2026',
+        'description' => "Scripts Bash pour préparer un environnement de développement sur une machine virtuelle Debian. Des modules distincts installent les paquets et configurent Git, Zsh et les fichiers de préférences.",
+        'tags' => ['Bash', 'Debian', 'Git', 'Zsh', 'Dotfiles'],
+    ],
+    [
         'slug' => 'portfolio-personnel',
         'category' => 'dev',
         'title' => 'Portfolio personnel',
         'meta' => 'Projet individuel · 2026',
         'description' => "Site vitrine développé en PHP, HTML, CSS et JavaScript, avec un formulaire de contact qui enregistre les messages côté serveur.",
         'tags' => ['PHP', 'HTML', 'CSS', 'JS'],
-        'code' => '#',
     ],
     [
         'slug' => 'nutricare',
@@ -152,7 +202,6 @@ $projects = [
         'meta' => 'Chef de projet · Groupe de 5 · 03/2026 → Terminé',
         'description' => "Application web de suivi médical personnalisé du diabète. Architecture MVC PHP/MySQL avec front controller unique et pattern PRG, conception du MLD, gestion des sessions et protection CSRF/IDOR. Pilotage d'équipe : 39+ issues GitLab, roadmap, sprints Trello/Gantt. Déployée sur VM Debian LAMP, maquette Figma intégrée en HTML/CSS responsive.",
         'tags' => ['PHP', 'MySQL', 'MVC', 'HTML/CSS', 'JavaScript', 'Debian LAMP', 'Figma'],
-        'code' => '#',
     ],
     [
         'slug' => 'escape-paws',
@@ -161,7 +210,6 @@ $projects = [
         'meta' => 'Chef de projet · Binôme · 10/2025 → 01/2026',
         'description' => "Jeu web de type escape game avec serveur Node.js/Express (routing, middlewares) et interface responsive intégrant des mini-jeux interactifs en JavaScript. Architecture front/back dissociée avec intégration d'API et moteur de templating Nunjucks.",
         'tags' => ['Node.js', 'Express', 'JavaScript', 'HTML/CSS', 'Nunjucks'],
-        'code' => '#',
     ],
     [
         'slug' => 'tp-cisco',
@@ -519,12 +567,18 @@ $status = $_GET['status'] ?? null;
                                 <span class="tag"><?= htmlspecialchars($tag) ?></span>
                             <?php endforeach; ?>
                         </div>
+                        <?php if ($project['images'] || !empty($project['code'])): ?>
                         <div class="project-links">
+                            <?php if ($project['images']): ?>
                             <!-- data-project-index correspond à l'index dans $projects : il permet au
                                  script.js de retrouver les bonnes images à afficher dans la lightbox -->
                             <button type="button" class="btn-demo" data-project-index="<?= (int) $index ?>">Démo</button>
+                            <?php endif; ?>
+                            <?php if (!empty($project['code'])): ?>
                             <a href="<?= htmlspecialchars($project['code']) ?>">Code</a>
+                            <?php endif; ?>
                         </div>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -547,11 +601,13 @@ $status = $_GET['status'] ?? null;
                                 <span class="tag"><?= htmlspecialchars($tag) ?></span>
                             <?php endforeach; ?>
                         </div>
+                        <?php if ($project['images']): ?>
                         <div class="project-links">
                             <!-- Pas de bouton "Code" ici : ce sont des TP système/réseau (configurations
                                  Cisco, Windows Server...), pas des dépôts de code à consulter. -->
                             <button type="button" class="btn-demo" data-project-index="<?= (int) $index ?>">Démo</button>
                         </div>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
