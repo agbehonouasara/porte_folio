@@ -572,7 +572,7 @@ section {
   text-align: center;
 }
 
-/* Badge carré : affiche soit le logo fourni (assets/img/logos/<slug>.*),
+/* Badge carré : affiche soit le logo fourni (docs/assets/img/logos/<slug>.*),
    soit des initiales de repli sur fond noir (voir la logique PHP en haut de
    porte_fo.php). Jamais d'emoji : les couleurs restent donc entièrement
    maîtrisées par ce CSS, y compris en mode contraste élevé plus bas. */

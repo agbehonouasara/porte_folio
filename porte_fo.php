@@ -26,7 +26,7 @@ $profile = [
 // la valeur = liste de compétences avec un nom, un "slug" et un "level" facultatif en
 // pourcentage (0-100) affiché comme une petite jauge arrondie sous le nom
 // (voir .skill-gauge en CSS). Le "slug" sert de nom de fichier logo dans
-// assets/img/logos/<slug>.(svg|png|webp) : voir la boucle de scan plus bas,
+// docs/assets/img/logos/<slug>.(svg|png|webp) : voir la boucle de scan plus bas,
 // qui affiche ce logo s'il existe, ou de simples initiales sinon (jamais
 // d'emoji). NB : les niveaux sont des estimations, à ajuster selon le
 // ressenti réel.
@@ -87,7 +87,7 @@ $skillCategories = [
 
 $logoExtensions = ['svg', 'png', 'webp'];
 
-// Pour chaque compétence : cherche un logo dans assets/img/logos/<slug>.*
+// Pour chaque compétence : cherche un logo dans docs/assets/img/logos/<slug>.*
 // et calcule des initiales de repli (1res lettres des mots significatifs
 // du nom) si aucun logo n'est encore fourni. Même principe que le scan des
 // images de projets plus bas : il suffit de déposer un fichier logo au bon
@@ -97,9 +97,9 @@ foreach ($skillCategories as &$skills) {
         $skill['logo'] = null;
 
         foreach ($logoExtensions as $ext) {
-            $logoPath = __DIR__ . '/assets/img/logos/' . $skill['slug'] . '.' . $ext;
+            $logoPath = __DIR__ . '/docs/assets/img/logos/' . $skill['slug'] . '.' . $ext;
             if (file_exists($logoPath)) {
-                $skill['logo'] = 'assets/img/logos/' . $skill['slug'] . '.' . $ext;
+                $skill['logo'] = 'docs/assets/img/logos/' . $skill['slug'] . '.' . $ext;
                 break;
             }
         }
@@ -125,7 +125,7 @@ unset($skills, $skill);
 // -----------------------------------------------------------------------
 // 3) PROJETS
 // Chaque projet a un "slug" (identifiant sans espace) qui sert de nom de
-// dossier dans assets/img/projects/<slug>/ : c'est là que les captures
+// dossier dans docs/assets/img/projects/<slug>/ : c'est là que les captures
 // d'écran du projet doivent être déposées pour apparaître dans la galerie.
 // "category" vaut 'dev' (développement) ou 'sys' (système/réseau) et sert
 // à ranger le projet dans la bonne grille plus bas dans la page.
@@ -250,7 +250,7 @@ $imageExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
 // Le "&" devant $project permet de MODIFIER directement chaque élément du
 // tableau $projects pendant qu'on le parcourt (passage par référence).
 foreach ($projects as &$project) {
-    $imagesDir = __DIR__ . '/assets/img/projects/' . $project['slug'];
+    $imagesDir = __DIR__ . '/docs/assets/img/projects/' . $project['slug'];
     $images = [];
 
     if (is_dir($imagesDir)) {
@@ -261,7 +261,7 @@ foreach ($projects as &$project) {
             $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
             if (in_array($ext, $imageExtensions, true)) {
                 // Chemin relatif utilisable directement dans une balise <img src="...">
-                $images[] = 'assets/img/projects/' . $project['slug'] . '/' . $file;
+                $images[] = 'docs/assets/img/projects/' . $project['slug'] . '/' . $file;
             }
         }
     }
@@ -415,13 +415,13 @@ $status = $_GET['status'] ?? null;
             </div>
             <!-- Téléchargement direct des CV en PDF (attribut "download" = pas d'ouverture dans un nouvel onglet) -->
             <div class="hero-actions hero-actions--cv">
-                <a href="assets/cv/CV_Sara_Agbehonou_DevWeb.pdf" class="btn btn-cv" download>
+                <a href="docs/assets/cv/CV_Sara_Agbehonou_General.pdf" class="btn btn-cv" download>
                     <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    CV Développement Web
+                    CV_design_Développement Web full-stack
                 </a>
-                <a href="assets/cv/CV_Sara_Agbehonou_SysReseau.pdf" class="btn btn-cv" download>
+                <a href="docs/assets/cv/SARA-AGBEHONOU_cv-ats_general.pdf" class="btn btn-cv" download>
                     <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    CV Système &amp; Réseau
+                    CV_ATS_Développement web full stack
                 </a>
             </div>
         </div>
@@ -517,7 +517,7 @@ $status = $_GET['status'] ?? null;
                     <div class="skills-grid">
                         <?php // Deuxième boucle (imbriquée) : chaque compétence DANS la catégorie ?>
                         <?php foreach ($skills as $skill): ?>
-                            <!-- Badge carré coloré : affiche le logo déposé dans assets/img/logos/
+                            <!-- Badge carré coloré : affiche le logo déposé dans docs/assets/img/logos/
                                  s'il existe (voir le scan en haut du fichier), sinon les initiales
                                  de la compétence en repli (jamais d'emoji). La couleur de fond du
                                  badge de repli change automatiquement selon la position grâce à
