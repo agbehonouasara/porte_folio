@@ -23,7 +23,7 @@ $profile = [
 // -----------------------------------------------------------------------
 // 2) COMPÉTENCES
 // Tableau associatif : la clé = nom de la catégorie (Front-end, Back-end...),
-// la valeur = liste de compétences avec un nom, un "slug" et un "level" en
+// la valeur = liste de compétences avec un nom, un "slug" et un "level" facultatif en
 // pourcentage (0-100) affiché comme une petite jauge arrondie sous le nom
 // (voir .skill-gauge en CSS). Le "slug" sert de nom de fichier logo dans
 // assets/img/logos/<slug>.(svg|png|webp) : voir la boucle de scan plus bas,
@@ -35,27 +35,58 @@ $skillCategories = [
     'Front-end' => [
         ['name' => 'HTML5 / CSS3', 'slug' => 'html-css', 'level' => 85],
         ['name' => 'JavaScript', 'slug' => 'javascript', 'level' => 75],
+        ['name' => 'TypeScript', 'slug' => 'type', 'level' => 40],
+        ['name' => 'Vue.js 3', 'slug' => 'vue'],
+        ['name' => 'React', 'slug' => 'react'],
+        ['name' => 'Angular', 'slug' => 'angular'],
+        ['name' => 'Web Storage (localStorage)', 'slug' => 'localstorage'],
         ['name' => 'UX / UI · Figma', 'slug' => 'figma', 'level' => 65],
         ['name' => 'Nunjucks', 'slug' => 'nunjucks', 'level' => 60],
     ],
-    'Back-end' => [
+    'Back-end, API et programmation' => [
         ['name' => 'PHP (MVC)', 'slug' => 'php', 'level' => 75],
         ['name' => 'Node.js / Express', 'slug' => 'nodejs', 'level' => 65],
-        ['name' => 'MySQL / MariaDB', 'slug' => 'mysql', 'level' => 70],
         ['name' => 'Python', 'slug' => 'python', 'level' => 55],
+        ['name' => 'Flask', 'slug' => 'flask'],
+        ['name' => 'Java', 'slug' => 'java'],
+        ['name' => 'API REST', 'slug' => 'rest'],
+        ['name' => 'JSON', 'slug' => 'json'],
+        ['name' => 'pygame-ce', 'slug' => 'pygame'],
+    ],
+    'Bases de données et stockage' => [
+        ['name' => 'SQL', 'slug' => 'sql'],
+        ['name' => 'MySQL / MariaDB', 'slug' => 'mysql', 'level' => 70],
+        ['name' => 'PostgreSQL', 'slug' => 'postgresql'],
+        ['name' => 'Redis', 'slug' => 'redis'],
+        ['name' => 'Prisma', 'slug' => 'prisma'],
+        ['name' => 'phpMyAdmin', 'slug' => 'phpmyadmin'],
+        ['name' => 'MinIO', 'slug' => 'minio'],
+    ],
+    'DevOps' => [
+        ['name' => 'Docker / Dockerfile', 'slug' => 'docker'],
+        ['name' => 'Docker Compose', 'slug' => 'docker-compose'],
+        ['name' => 'Kubernetes', 'slug' => 'kubernetes'],
+        ['name' => 'CI/CD', 'slug' => 'cicd'],
+        ['name' => 'Prometheus', 'slug' => 'prometheus'],
     ],
     'Système & Réseau' => [
         ['name' => 'Linux (Debian/Ubuntu)', 'slug' => 'linux', 'level' => 70],
-        ['name' => 'Windows Server / AD', 'slug' => 'windows-server', 'level' => 65],
+        ['name' => 'Windows Server 2022', 'slug' => 'windows-server', 'level' => 65],
+        ['name' => 'Active Directory / GPO', 'slug' => 'ad'],
+        ['name' => 'Permissions NTFS', 'slug' => 'ntfs'],
         ['name' => 'VLAN / DHCP / DNS / TCP-IP', 'slug' => 'network', 'level' => 65],
         ['name' => 'Cisco Packet Tracer / WLC', 'slug' => 'cisco', 'level' => 60],
         ['name' => 'Wireshark', 'slug' => 'wireshark', 'level' => 60],
         ['name' => 'Bash / PowerShell / Cron', 'slug' => 'bash', 'level' => 65],
+        ['name' => 'Zsh / dotfiles', 'slug' => 'zsh'],
     ],
     'Outils' => [
         ['name' => 'Git / GitHub / GitLab', 'slug' => 'git', 'level' => 75],
         ['name' => 'VMware / VirtualBox', 'slug' => 'vmware', 'level' => 65],
         ['name' => 'Trello / Gantt', 'slug' => 'trello', 'level' => 70],
+        ['name' => 'Visual Studio Code', 'slug' => 'vscode'],
+        ['name' => 'XAMPP', 'slug' => 'xampp'],
+        ['name' => 'Vim', 'slug' => 'vim'],
     ],
 ];
 
@@ -80,7 +111,7 @@ foreach ($skillCategories as &$skills) {
 
         // Initiales de repli : garde uniquement les mots de plus de 2 lettres
         // (ignore "de", "à"...) et prend leur première lettre, sur 2 max
-        // (ex: "Windows Server / AD" -> "WS", "Python" -> "P")
+        // (ex: "Windows Server 2022" -> "WS", "Python" -> "P")
         $words = preg_split('/[\s\/·()]+/', $skill['name'], -1, PREG_SPLIT_NO_EMPTY);
         $letters = '';
         foreach ($words as $word) {
@@ -452,9 +483,11 @@ $status = $_GET['status'] ?? null;
                                     <span class="skill-icon" aria-hidden="true"><?= htmlspecialchars($skill['initials']) ?></span>
                                 <?php endif; ?>
                                 <span><?= htmlspecialchars($skill['name']) ?></span>
+                                <?php if (isset($skill['level'])): ?>
                                 <div class="skill-gauge" role="progressbar" aria-valuenow="<?= (int) $skill['level'] ?>" aria-valuemin="0" aria-valuemax="100" aria-label="Niveau en <?= htmlspecialchars($skill['name']) ?>">
                                     <div class="skill-gauge-fill" style="width: <?= (int) $skill['level'] ?>%;"></div>
                                 </div>
+                                <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
                     </div>
