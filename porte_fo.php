@@ -129,6 +129,16 @@ unset($skills, $skill);
 // -----------------------------------------------------------------------
 $projects = [
     [
+        'slug' => 'visionboard',
+        'category' => 'dev',
+        'title' => 'Vision Board',
+        'meta' => 'Décembre 2026',
+        'description' => "Chaque année, les utilisateurs peuvent créer un tableau d’inspiration avec des photos, du texte et des éléments décoratifs. Un espace d’administration permet de gérer les comptes et de répondre aux demandes d’aide.",
+        'tags' => ['Angular', 'TypeScript', 'Node.js', 'Express'],
+        'demo' => 'https://agbehonouasara.github.io/visionboard/',
+        'code' => 'https://github.com/agbehonouasara/visionboard',
+    ],
+    [
         'slug' => 'todo-manager',
         'category' => 'dev',
         'title' => 'To-Do Manager',
@@ -573,8 +583,11 @@ $status = $_GET['status'] ?? null;
                                 <span class="tag"><?= htmlspecialchars($tag) ?></span>
                             <?php endforeach; ?>
                         </div>
-                        <?php if ($project['images'] || !empty($project['code'])): ?>
+                        <?php if ($project['images'] || !empty($project['demo']) || !empty($project['code'])): ?>
                         <div class="project-links">
+                            <?php if (!empty($project['demo'])): ?>
+                            <a href="<?= htmlspecialchars($project['demo']) ?>">Essayer en mode invité</a>
+                            <?php endif; ?>
                             <?php if ($project['images']): ?>
                             <!-- data-project-index correspond à l'index dans $projects : il permet au
                                  script.js de retrouver les bonnes images à afficher dans la lightbox -->
