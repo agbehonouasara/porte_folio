@@ -23,65 +23,62 @@ $profile = [
 // -----------------------------------------------------------------------
 // 2) COMPÉTENCES
 // Tableau associatif : la clé = nom de la catégorie (Front-end, Back-end...),
-// la valeur = liste de compétences avec un nom, un "slug" et un "level" facultatif en
-// pourcentage (0-100) affiché comme une petite jauge arrondie sous le nom
-// (voir .skill-gauge en CSS). Le "slug" sert de nom de fichier logo dans
+// la valeur = liste de compétences avec un nom et un "slug". Le "slug" sert de nom de fichier logo dans
 // docs/assets/img/logos/<slug>.(svg|png|webp) : voir la boucle de scan plus bas,
 // qui affiche ce logo s'il existe, ou de simples initiales sinon (jamais
-// d'emoji). NB : les niveaux sont des estimations, à ajuster selon le
-// ressenti réel.
+// d'emoji).
 // -----------------------------------------------------------------------
 $skillCategories = [
     'Front-end' => [
-        ['name' => 'HTML5 / CSS3', 'slug' => 'html-css', 'level' => 85],
-        ['name' => 'JavaScript', 'slug' => 'javascript', 'level' => 75],
-        ['name' => 'TypeScript', 'slug' => 'type', 'level' => 40],
-        ['name' => 'Vue.js 3', 'slug' => 'vue', 'level' => 40],
-        ['name' => 'React', 'slug' => 'react', 'level' => 40],
-        ['name' => 'Angular', 'slug' => 'angular', 'level' => 40],
-        ['name' => 'Web Storage (localStorage)', 'slug' => 'localstorage', 'level' => 40],
-        ['name' => 'UX / UI · Figma', 'slug' => 'figma', 'level' => 65],
-        ['name' => 'Nunjucks', 'slug' => 'nunjucks', 'level' => 60],
+        ['name' => 'HTML5 / CSS3', 'slug' => 'html-css'],
+        ['name' => 'JavaScript', 'slug' => 'javascript'],
+        ['name' => 'TypeScript', 'slug' => 'type'],
+        ['name' => 'Vue.js 3', 'slug' => 'vue'],
+        ['name' => 'React', 'slug' => 'react'],
+        ['name' => 'Angular', 'slug' => 'angular'],
+        ['name' => 'Web Storage (localStorage)', 'slug' => 'localstorage'],
+        ['name' => 'UX / UI · Figma', 'slug' => 'figma'],
+        ['name' => 'Nunjucks', 'slug' => 'nunjucks'],
     ],
     'Back-end, API et programmation' => [
-        ['name' => 'PHP (MVC)', 'slug' => 'php', 'level' => 75],
-        ['name' => 'Node.js / Express', 'slug' => 'nodejs', 'level' => 65],
-        ['name' => 'Python', 'slug' => 'python', 'level' => 55],
-        ['name' => 'API REST', 'slug' => 'rest', 'level' => 40],
-        ['name' => 'JSON', 'slug' => 'json', 'level' => 40],
-        ['name' => 'pygame-ce', 'slug' => 'pygame', 'level' => 40],
+        ['name' => 'PHP (MVC)', 'slug' => 'php'],
+        ['name' => 'Node.js / Express', 'slug' => 'nodejs'],
+        ['name' => 'Python', 'slug' => 'python'],
+        ['name' => 'API REST', 'slug' => 'rest'],
+        ['name' => 'JSON', 'slug' => 'json'],
+        ['name' => 'pygame-ce', 'slug' => 'pygame'],
     ],
     'Bases de données et stockage' => [
-        ['name' => 'SQL', 'slug' => 'sql', 'level' => 40],
-        ['name' => 'MySQL / MariaDB', 'slug' => 'mysql', 'level' => 70],
-        ['name' => 'Prisma', 'slug' => 'prisma', 'level' => 40],
-        ['name' => 'phpMyAdmin', 'slug' => 'phpmyadmin', 'level' => 40],
-        ['name' => 'MinIO', 'slug' => 'minio', 'level' => 40],
+        ['name' => 'SQL', 'slug' => 'sql'],
+        ['name' => 'MySQL / MariaDB', 'slug' => 'mysql'],
+        ['name' => 'Prisma', 'slug' => 'prisma'],
+        ['name' => 'phpMyAdmin', 'slug' => 'phpmyadmin'],
+        ['name' => 'MinIO', 'slug' => 'minio'],
     ],
     'DevOps' => [
-        ['name' => 'Docker / Dockerfile', 'slug' => 'docker', 'level' => 40],
-        ['name' => 'Docker Compose', 'slug' => 'docker', 'level' => 40],
-        ['name' => 'Kubernetes', 'slug' => 'kubernetes', 'level' => 40],
-        ['name' => 'CI/CD', 'slug' => 'cicd', 'level' => 40],
-        ['name' => 'Prometheus', 'slug' => 'prometheus', 'level' => 40],
+        ['name' => 'Docker / Dockerfile', 'slug' => 'docker'],
+        ['name' => 'Docker Compose', 'slug' => 'docker'],
+        ['name' => 'Kubernetes', 'slug' => 'kubernetes'],
+        ['name' => 'CI/CD', 'slug' => 'cicd'],
+        ['name' => 'Prometheus', 'slug' => 'prometheus'],
     ],
     'Système & Réseau' => [
-        ['name' => 'Linux (Debian/Ubuntu)', 'slug' => 'linux', 'level' => 70],
-        ['name' => 'Windows Server 2022', 'slug' => 'windows-server', 'level' => 65],
-        ['name' => 'Active Directory / GPO', 'slug' => 'ad', 'level' => 40],
-        ['name' => 'Permissions NTFS', 'slug' => 'ntfs', 'level' => 40],
-        ['name' => 'VLAN / DHCP / DNS / TCP-IP', 'slug' => 'network', 'level' => 65],
-        ['name' => 'Cisco Packet Tracer / WLC', 'slug' => 'cisco', 'level' => 60],
-        ['name' => 'Wireshark', 'slug' => 'wireshark', 'level' => 60],
-        ['name' => 'Bash / PowerShell / Cron', 'slug' => 'bash', 'level' => 65],
-        ['name' => 'Zsh / dotfiles', 'slug' => 'zsh', 'level' => 40],
+        ['name' => 'Linux (Debian/Ubuntu)', 'slug' => 'linux'],
+        ['name' => 'Windows Server 2022', 'slug' => 'windows-server'],
+        ['name' => 'Active Directory / GPO', 'slug' => 'ad'],
+        ['name' => 'Permissions NTFS', 'slug' => 'ntfs'],
+        ['name' => 'VLAN / DHCP / DNS / TCP-IP', 'slug' => 'network'],
+        ['name' => 'Cisco Packet Tracer / WLC', 'slug' => 'cisco'],
+        ['name' => 'Wireshark', 'slug' => 'wireshark'],
+        ['name' => 'Bash / PowerShell / Cron', 'slug' => 'bash'],
+        ['name' => 'Zsh / dotfiles', 'slug' => 'zsh'],
     ],
     'Outils' => [
-        ['name' => 'Git / GitHub / GitLab', 'slug' => 'git', 'level' => 75],
-        ['name' => 'VMware / VirtualBox', 'slug' => 'vmware', 'level' => 65],
-        ['name' => 'Trello / Gantt', 'slug' => 'trello', 'level' => 70],
-        ['name' => 'Visual Studio Code', 'slug' => 'vscode', 'level' => 40],
-        ['name' => 'XAMPP', 'slug' => 'xampp', 'level' => 40],
+        ['name' => 'Git / GitHub / GitLab', 'slug' => 'git'],
+        ['name' => 'VMware / VirtualBox', 'slug' => 'vmware'],
+        ['name' => 'Trello / Gantt', 'slug' => 'trello'],
+        ['name' => 'Visual Studio Code', 'slug' => 'vscode'],
+        ['name' => 'XAMPP', 'slug' => 'xampp'],
     ],
 ];
 
@@ -535,7 +532,7 @@ $status = $_GET['status'] ?? null;
                                  s'il existe (voir le scan en haut du fichier), sinon les initiales
                                  de la compétence en repli (jamais d'emoji). La couleur de fond du
                                  badge de repli change automatiquement selon la position grâce à
-                                 :nth-child. + petite jauge de niveau arrondie sous le nom. -->
+                                 :nth-child. -->
                             <div class="skill-slot">
                                 <?php if ($skill['logo']): ?>
                                     <span class="skill-icon skill-icon--logo">
@@ -545,11 +542,6 @@ $status = $_GET['status'] ?? null;
                                     <span class="skill-icon" aria-hidden="true"><?= htmlspecialchars($skill['initials']) ?></span>
                                 <?php endif; ?>
                                 <span><?= htmlspecialchars($skill['name']) ?></span>
-                                <?php if (isset($skill['level'])): ?>
-                                <div class="skill-gauge" role="progressbar" aria-valuenow="<?= (int) $skill['level'] ?>" aria-valuemin="0" aria-valuemax="100" aria-label="Niveau en <?= htmlspecialchars($skill['name']) ?>">
-                                    <div class="skill-gauge-fill" style="width: <?= (int) $skill['level'] ?>%;"></div>
-                                </div>
-                                <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
                     </div>
