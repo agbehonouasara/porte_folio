@@ -695,6 +695,7 @@ section {
 
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: auto; /* Pousse les boutons en bas de la carte même si les cartes ont des hauteurs différentes */
 }

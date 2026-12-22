@@ -172,6 +172,7 @@ $projects = [
     ],
     [
         'slug' => 'pong',
+        'code' => 'https://github.com/agbehonouasara/jeu-pong',
         'category' => 'dev',
         'title' => 'Pong',
         'meta' => 'Projet individuel · Octobre 2026',
@@ -196,6 +197,7 @@ $projects = [
     ],
     [
         'slug' => 'portfolio-personnel',
+        'code' => 'https://github.com/agbehonouasara/porte_folio',
         'category' => 'dev',
         'title' => 'Portfolio personnel',
         'meta' => 'Projet individuel · 2026',
@@ -204,6 +206,7 @@ $projects = [
     ],
     [
         'slug' => 'nutricare',
+        'code' => 'https://gitlab.esiea.fr/expert/projets/2026m/paris/s2/nutricare',
         'category' => 'dev',
         'title' => 'NutriCare+ — Suivi diabétique & nutritionnel',
         'meta' => 'Chef de projet · Groupe de 5 · 03/2026 → Terminé',
@@ -212,6 +215,7 @@ $projects = [
     ],
     [
         'slug' => 'escape-paws',
+        'code' => 'https://gitlab.esiea.fr/expert/projets/2025s/paris/s1/escape-paws',
         'category' => 'dev',
         'title' => 'Escape-Paws — Escape Game Web',
         'meta' => 'Chef de projet · Binôme · 10/2025 → 01/2026',
@@ -594,7 +598,7 @@ $status = $_GET['status'] ?? null;
                             <button type="button" class="btn-demo" data-project-index="<?= (int) $index ?>">Démo</button>
                             <?php endif; ?>
                             <?php if (!empty($project['code'])): ?>
-                            <a href="<?= htmlspecialchars($project['code']) ?>">Code</a>
+                            <a href="<?= htmlspecialchars($project['code']) ?>">Code source sur <?= parse_url($project['code'], PHP_URL_HOST) === 'github.com' ? 'GitHub' : 'GitLab' ?></a>
                             <?php endif; ?>
                         </div>
                         <?php endif; ?>
