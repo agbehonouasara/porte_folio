@@ -595,9 +595,9 @@ $status = $_GET['status'] ?? null;
                             <?php if (!empty($project['demo'])): ?>
                             <a href="<?= htmlspecialchars($project['demo']) ?>">Essayer en mode invité</a>
                             <?php endif; ?>
-                            <!-- data-project-index correspond à l'index dans $projects : il permet au
-                                 script.js de retrouver les bonnes images à afficher dans la lightbox -->
+                            <?php if (!in_array($project['slug'], ['visionboard', 'portfolio-personnel'], true)): ?>
                             <button type="button" class="btn-demo" data-project-index="<?= (int) $index ?>">Démo</button>
+                            <?php endif; ?>
                             <?php if (!empty($project['code'])): ?>
                             <a href="<?= htmlspecialchars($project['code']) ?>">Code source sur GitHub</a>
                             <?php endif; ?>
