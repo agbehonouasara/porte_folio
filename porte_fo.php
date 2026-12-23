@@ -140,6 +140,7 @@ $projects = [
     ],
     [
         'slug' => 'todo-manager',
+        'code' => 'https://github.com/agbehonouasara/to-do-manager',
         'category' => 'dev',
         'title' => 'To-Do Manager',
         'meta' => 'Novembre 2026',
@@ -148,6 +149,7 @@ $projects = [
     ],
     [
         'slug' => 'contact-crm',
+        'code' => 'https://github.com/agbehonouasara/contact-crm',
         'category' => 'dev',
         'title' => 'Contact CRM',
         'meta' => 'Novembre 2026',
@@ -156,6 +158,7 @@ $projects = [
     ],
     [
         'slug' => 'blog-manager',
+        'code' => 'https://github.com/agbehonouasara/blog-manager',
         'category' => 'dev',
         'title' => 'Blog Manager',
         'meta' => 'Novembre 2026',
@@ -164,6 +167,7 @@ $projects = [
     ],
     [
         'slug' => 'quiz-python',
+        'code' => 'https://github.com/agbehonouasara/quiz-interactif',
         'category' => 'dev',
         'title' => 'Quiz interactif en Python',
         'meta' => 'Octobre 2026',
@@ -206,7 +210,7 @@ $projects = [
     ],
     [
         'slug' => 'nutricare',
-        'code' => 'https://gitlab.esiea.fr/expert/projets/2026m/paris/s2/nutricare',
+        'code' => 'https://github.com/agbehonouasara/Nutricare',
         'category' => 'dev',
         'title' => 'NutriCare+ — Suivi diabétique & nutritionnel',
         'meta' => 'Chef de projet · Groupe de 5 · 03/2026 → Terminé',
@@ -215,7 +219,7 @@ $projects = [
     ],
     [
         'slug' => 'escape-paws',
-        'code' => 'https://gitlab.esiea.fr/expert/projets/2025s/paris/s1/escape-paws',
+        'code' => 'https://github.com/agbehonouasara/escape-paws',
         'category' => 'dev',
         'title' => 'Escape-Paws — Escape Game Web',
         'meta' => 'Chef de projet · Binôme · 10/2025 → 01/2026',
@@ -272,7 +276,7 @@ foreach ($projects as &$project) {
             $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
             if (in_array($ext, $imageExtensions, true)) {
                 // Chemin relatif utilisable directement dans une balise <img src="...">
-                $images[] = 'docs/assets/img/projects/' . $project['slug'] . '/' . $file;
+                $images[] = 'docs/assets/img/projects/' . $project['slug'] . '/' . rawurlencode($file);
             }
         }
     }
@@ -587,21 +591,17 @@ $status = $_GET['status'] ?? null;
                                 <span class="tag"><?= htmlspecialchars($tag) ?></span>
                             <?php endforeach; ?>
                         </div>
-                        <?php if ($project['images'] || !empty($project['demo']) || !empty($project['code'])): ?>
                         <div class="project-links">
                             <?php if (!empty($project['demo'])): ?>
                             <a href="<?= htmlspecialchars($project['demo']) ?>">Essayer en mode invité</a>
                             <?php endif; ?>
-                            <?php if ($project['images']): ?>
                             <!-- data-project-index correspond à l'index dans $projects : il permet au
                                  script.js de retrouver les bonnes images à afficher dans la lightbox -->
                             <button type="button" class="btn-demo" data-project-index="<?= (int) $index ?>">Démo</button>
-                            <?php endif; ?>
                             <?php if (!empty($project['code'])): ?>
-                            <a href="<?= htmlspecialchars($project['code']) ?>">Code source sur <?= parse_url($project['code'], PHP_URL_HOST) === 'github.com' ? 'GitHub' : 'GitLab' ?></a>
+                            <a href="<?= htmlspecialchars($project['code']) ?>">Code source sur GitHub</a>
                             <?php endif; ?>
                         </div>
-                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -624,13 +624,6 @@ $status = $_GET['status'] ?? null;
                                 <span class="tag"><?= htmlspecialchars($tag) ?></span>
                             <?php endforeach; ?>
                         </div>
-                        <?php if ($project['images']): ?>
-                        <div class="project-links">
-                            <!-- Pas de bouton "Code" ici : ce sont des TP système/réseau (configurations
-                                 Cisco, Windows Server...), pas des dépôts de code à consulter. -->
-                            <button type="button" class="btn-demo" data-project-index="<?= (int) $index ?>">Démo</button>
-                        </div>
-                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
